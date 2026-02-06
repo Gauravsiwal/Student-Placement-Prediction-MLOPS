@@ -1,0 +1,34 @@
+open terminal > new terminal > powershell
+
+# Create Environment
+uv venv .venv
+
+# Activate Environment
+.venv\Scripts\Activate.ps1
+
+# Incase execution policy error
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+or
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
+
+# Install kernel + basic ML libraries
+uv pip install ipykernel jupyter mlflow scikit-learn pandas numpy
+
+# Register VS code kernel
+python -m ipykernel install --user --name proj3_ml_uv --display-name "Python (Proj3-ML-UV)"
+
+# Verify kernel Installation
+jupyter kernelspec list
+
+# Use it in VS Code
+
+Open any .ipynb
+
+Kernel picker (top-right)
+
+Select Python (Proj3-ML-UV)
+
+# Sanity check in notebook
+import sys
+sys.executable
+

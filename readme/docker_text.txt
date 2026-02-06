@@ -1,0 +1,7 @@
+# Create a new local stack
+
+zenml stack register local_docker_stack --orchestrator local_docker_orchestrator --artifact-store default
+
+# Activate your stack
+zenml stack set local_docker_stack
+
